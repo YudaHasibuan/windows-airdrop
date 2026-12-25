@@ -1,0 +1,96 @@
+{
+  "schemaVersion": 2,
+  "id": "warm-evening",
+  "order": 18,
+  "kind": "theme",
+  "name": {
+    "en": "Warm Evening",
+    "id": "Warm Evening",
+    "zh": "暖暮 · Evening"
+  },
+  "description": {
+    "en": "Friendly warm graphite dark mode with soft apricot-amber accents",
+    "id": "Mode gelap graphite hangat dengan aksen aprikot-amber yang teduh di malam hari",
+    "zh": "柔和暖炭灰深色模式与杏琥珀强调色"
+  },
+  "author": "Windows AirDrop",
+  "version": "1.0.0",
+  "base": "fluent",
+  "mode": "dark",
+  "backdrop": "solid",
+  "brandMark": "signal",
+  "shadowScale": 1.0,
+  "dialogAccentBar": false,
+  "chrome": {
+    "titleBar": "windows",
+    "backdrop": "solid",
+    "corners": "round"
+  },
+  "geometry": {
+    "cardRadius": 14,
+    "dialogRadius": 16,
+    "popupRadius": 12,
+    "buttonRadius": 10,
+    "inputRadius": 9,
+    "segmentRadius": 9,
+    "menuItemRadius": 7,
+    "buttonBorderThickness": 1
+  },
+  "accent": {
+    "light": "#EE964B",
+    "dark": "#EE964B",
+    "lightOn": "#1F160E",
+    "darkOn": "#1F160E"
+  },
+  "swatch": {
+    "type": "linear",
+    "angle": 135,
+    "stops": [
+      { "color": "#1E1D1B", "offset": 0.0 },
+      { "color": "#EE964B", "offset": 1.0 }
+    ]
+  },
+  "colors": {
+    "Accent": "#EE964B",
+    "AccentSubtle": "#3D2E20",
+    "OnAccent": "#1F160E",
+    "AccentText": "#F5B072",
+    "Window": "#1E1D1B",
+    "Mica": "#1E1D1B",
+    "MicaSolid": "#1E1D1B",
+    "MicaAlt": "#262420",
+    "Card": "#292724",
+    "CardHover": "#33302B",
+    "CardStroke": "#3D3933",
+    "DialogSurface": "#2C2A26",
+    "RadarBg": "#24221F",
+    "Border": "#3D3933",
+    "BorderStrong": "#544F46",
+    "Divider": "#3D3933",
+    "DropWell": "#34312C",
+    "Text": "#F4EFE8",
+    "Text2": "#C7BFB3",
+    "Text3": "#A79E92",
+    "TextSecondary": "#C7BFB3",
+    "Success": "#67CA9D",
+    "SuccessBg": "#233A30",
+    "Warn": "#F4B860",
+    "WarnBg": "#3D3120",
+    "Caution": "#F4B860",
+    "Error": "#F0807C",
+    "ErrorBg": "#402625",
+    "Critical": "#F0807C",
+    "Declined": "#9E9589",
+    "Failed": "#F0807C",
+    "FailedText": "#F6A6A3",
+    "Sending": "#EE964B",
+    "Asking": "#F4B860",
+    "AskingBg": "#3D3120",
+    "AskDisc": "#4A3A24",
+    "SendDisc": "#453322",
+    "Frame": "#544F46",
+    "BubbleFrame": "#EE964B"
+  },
+  "relayPalette": ["#EE964B", "#67CA9D", "#7EA8F8", "#F4B860"]
+}
+

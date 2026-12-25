@@ -1,0 +1,95 @@
+{
+  "schemaVersion": 2,
+  "id": "terracotta",
+  "order": 14,
+  "kind": "theme",
+  "name": {
+    "en": "Terracotta Desk",
+    "id": "Terracotta Desk",
+    "zh": "陶土书桌 · Terracotta"
+  },
+  "description": {
+    "en": "Warm sand-linen surfaces paired with friendly terracotta coral accents",
+    "id": "Latar pasir-linen hangat dipadukan aksen terracotta coral yang berkarakter",
+    "zh": "温暖亚麻底色搭配柔和陶土珊瑚强调色"
+  },
+  "author": "Windows AirDrop",
+  "version": "1.0.0",
+  "base": "fluent",
+  "mode": "light",
+  "backdrop": "solid",
+  "brandMark": "signal",
+  "shadowScale": 0.9,
+  "dialogAccentBar": false,
+  "chrome": {
+    "titleBar": "windows",
+    "backdrop": "solid",
+    "corners": "round"
+  },
+  "geometry": {
+    "cardRadius": 14,
+    "dialogRadius": 16,
+    "popupRadius": 12,
+    "buttonRadius": 10,
+    "inputRadius": 9,
+    "segmentRadius": 9,
+    "menuItemRadius": 7,
+    "buttonBorderThickness": 1
+  },
+  "accent": {
+    "light": "#BF4B2B",
+    "dark": "#BF4B2B",
+    "lightOn": "#FFFFFF",
+    "darkOn": "#FFFFFF"
+  },
+  "swatch": {
+    "type": "linear",
+    "angle": 135,
+    "stops": [
+      { "color": "#F7F2EC", "offset": 0.0 },
+      { "color": "#BF4B2B", "offset": 1.0 }
+    ]
+  },
+  "colors": {
+    "Accent": "#BF4B2B",
+    "AccentSubtle": "#FAEAE5",
+    "OnAccent": "#FFFFFF",
+    "AccentText": "#A84225",
+    "Window": "#F7F2EC",
+    "Mica": "#F7F2EC",
+    "MicaSolid": "#F7F2EC",
+    "MicaAlt": "#EDE5DB",
+    "Card": "#FFFDFB",
+    "CardHover": "#F3ECE3",
+    "CardStroke": "#E0D6C9",
+    "DialogSurface": "#FFFDFB",
+    "RadarBg": "#FFFDFB",
+    "Border": "#E0D6C9",
+    "BorderStrong": "#C8BBA9",
+    "Divider": "#E0D6C9",
+    "DropWell": "#EDE5DB",
+    "Text": "#241D18",
+    "Text2": "#5C5047",
+    "Text3": "#75675B",
+    "TextSecondary": "#5C5047",
+    "Success": "#266D50",
+    "SuccessBg": "#E2F1EA",
+    "Warn": "#A66314",
+    "WarnBg": "#FBF0DC",
+    "Caution": "#A66314",
+    "Error": "#B9382C",
+    "ErrorBg": "#FCEBE9",
+    "Critical": "#B9382C",
+    "Declined": "#7A6D61",
+    "Failed": "#B9382C",
+    "FailedText": "#942A20",
+    "Sending": "#BF4B2B",
+    "Asking": "#A66314",
+    "AskingBg": "#FBF0DC",
+    "AskDisc": "#F5DFC0",
+    "SendDisc": "#F6DFD8",
+    "Frame": "#C8BBA9",
+    "BubbleFrame": "#BF4B2B"
+  },
+  "relayPalette": ["#BF4B2B", "#266D50", "#A66314", "#6B5447"]
+}

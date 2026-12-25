@@ -13,7 +13,11 @@ pub(crate) fn builtins() -> &'static [Value] {
             "colourful",
             "comic",
             "ink",
-            "macos"
+            "macos",
+            "warm-daylight",
+            "terracotta",
+            "fresh-meadow",
+            "warm-evening"
         )
     })
 }

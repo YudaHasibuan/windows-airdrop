@@ -521,7 +521,7 @@ impl Ui {
                 win.set_window_title(&if child.demo {
                     L::t("demo.windowTitle")
                 } else {
-                    "NekoDrop GPUI".to_owned()
+                    "Windows AirDrop".to_owned()
                 });
                 #[cfg(test)]
                 if let Ok(title)=std::env::var("NEKODROP_QA_TITLE"){win.set_window_title(&title);}
@@ -608,7 +608,7 @@ impl Render for Ui {
         let width = if self.page==Main{self.nav.client.unwrap_or_else(||f32::from(size.width))}else{f32::from(size.width)};
         let height = f32::from(size.height);
         let (glyph, title): (&'static str, String) = match self.page {
-            Main => ("\u{e93c}", "nekodrop".into()),
+            Main => ("\u{e93c}", "Windows AirDrop".into()),
             History => ("\u{e81c}", L::t("hist.heading")),
             Settings => ("\u{e713}", L::t("set.heading")),
             Wifi => ("\u{e701}", "Wi-Fi".into()),

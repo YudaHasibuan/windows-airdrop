@@ -391,7 +391,7 @@ pub(super) fn run(args: &[String]) -> Result<bool, Box<dyn std::error::Error>> {
             check!(!host.contains("test"));
         }
         "theme" => {
-            check!(theme::builtins().len() == 9);
+            check!(theme::builtins().len() == 13);
             let path = root.join("test.nekotheme");
             fs::write(
                 &path,

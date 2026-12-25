@@ -235,7 +235,7 @@ async fn drive(
  E::TrayToggleDiscoverable(on)=>l.send(Action::Settings(json!({"Discoverable":on}))),
  E::TrayToggleAutoAccept=>{
  let enable=settings.auto_accept_mode=="off";
- if !enable||rfd::MessageDialog::new().set_title("NekoDrop").set_description(L::t("recv.autoAcceptAsk")).set_buttons(rfd::MessageButtons::YesNo).show()==rfd::MessageDialogResult::Yes{
+ if !enable||rfd::MessageDialog::new().set_title("Windows AirDrop").set_description(L::t("recv.autoAcceptAsk")).set_buttons(rfd::MessageButtons::YesNo).show()==rfd::MessageDialogResult::Yes{
  l.send(Action::Settings(json!({"AutoAcceptMode":if enable{"everyone"}else{"off"},"Ask":!enable})))}
  }
  E::TraySelectMode(mode)=>l.send(Action::Service(json!({"do":"mode","mode":mode}))),
@@ -249,7 +249,7 @@ async fn drive(
  // RegisterHotKey failed because another process owns the combo; surface it
  // the way the WPF settings page does instead of silently keeping the old key.
  E::HotkeyRejected(combo)=>{
- let _=nekodrop_win_shell::toast::show_toast(&nekodrop_win_shell::contract::ToastPayload::Copied{title:"NekoDrop".to_owned(),body:L::f("set.hotkeyTaken",&[&combo])});
+ let _=nekodrop_win_shell::toast::show_toast(&nekodrop_win_shell::contract::ToastPayload::Copied{title:"Windows AirDrop".to_owned(),body:L::f("set.hotkeyTaken",&[&combo])});
  }
  E::DragFloatPlacementChanged{dock,anchor,x,y}=>l.send(Action::Settings(json!({"DragFloatDock":dock,"DragFloatAnchor":anchor,"DragFloatX":x,"DragFloatY":y}))),
  E::DragFloatCancelDevice(id)=>l.send(Action::Transfer("arm_or_cancel_transfer",json!({"deviceId":id}))),

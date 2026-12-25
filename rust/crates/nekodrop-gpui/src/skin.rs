@@ -863,6 +863,10 @@ mod tests {
             [
                 "colourful",
                 "",
+                "warm-daylight",
+                "terracotta",
+                "fresh-meadow",
+                "warm-evening",
                 "blue",
                 "indigo",
                 "teal",

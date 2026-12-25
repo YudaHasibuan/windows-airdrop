@@ -37,15 +37,13 @@ fn landscape(accent: Rgba) -> String {
         .replace("var(--first)", &tint(accent, 0x9688eb, 0.24))
 }
 
-fn cat(accent: Rgba) -> String {
-    include_str!("../../../../app/assets/cat-mark.svg")
+fn cat(_accent: Rgba) -> String {
+    include_str!("../../../../app/assets/signal-pane-mark.svg")
         .replace(
-            r#"viewBox="0 0 32 32" width="32" height="32""#,
-            r#"viewBox="-6 -6 44 44" width="132" height="132""#,
+            r#"viewBox="0 0 48 48" width="48" height="48""#,
+            r#"viewBox="-8 -8 64 64" width="132" height="132""#,
         )
-        .replace("#FFFFFF", &tint(accent, 0x121126, 0.72))
-        .replace("#111111", "#ffffff")
-        .replace("r=\"1.75\"", "r=\"1.34\"")
+        .replace("#2D63E8", "#ffffff")
 }
 
 struct Art {
@@ -270,8 +268,8 @@ impl Ui {
         };
         head = head
             .child(logo)
-            .child(strong(txt(80., 29., 102., "nekodrop", 19., INK)))
-            .child(txt(184., 31., 140., nekodrop_core::APP_VERSION, 12., SUB))
+            .child(strong(txt(80., 29., 185., "Windows AirDrop", 19., INK)))
+            .child(txt(268., 31., 110., nekodrop_core::APP_VERSION, 12., SUB))
             .child(forms::note(80., 47., 280., detail, status))
             .child(action)
             .child(link(

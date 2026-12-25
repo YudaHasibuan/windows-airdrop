@@ -352,20 +352,46 @@ fn crowded_labels_clear_neighbouring_avatars() {
     }
 }
 
-// One canvas: never independently round the two arcs and the central dot.
+// Signal Pane brand mark: three rounded panes paired with two top-right waves.
 pub(super) fn mark(x: f32, y: f32, c: u32) -> Div {
     at(x - 10., y - 10., 20., 20.).child(
         canvas(
             |_, _, _| (),
             move |b, _, w, _| {
-                let mid = b.center();
-                let k = 17. / 20.;
-                let pos = |r: f32, a: f32| mid + point(px(k * r * a.cos()), px(k * r * a.sin()));
-                let dot = |pt: Point<Pixels>, r: f32, w: &mut Window| {
+                let origin = b.origin;
+                let k = f32::from(b.size.width) / 48.;
+                let pt = |vx: f32, vy: f32| origin + point(px(vx * k), px(vy * k));
+                let fill_rounded = |vx: f32, vy: f32, vw: f32, vh: f32, vr: f32, alpha: f32, w: &mut Window| {
                     let mut path = PathBuilder::fill();
-                    for i in 0..32 {
-                        let a = TAU * i as f32 / 32.;
-                        let v = pt + point(px(r * k * a.cos()), px(r * k * a.sin()));
+                    let seg = 6usize;
+                    let corners = [
+                        (vx + vw - vr, vy + vr, -TAU * 0.25),
+                        (vx + vw - vr, vy + vh - vr, 0.),
+                        (vx + vr, vy + vh - vr, TAU * 0.25),
+                        (vx + vr, vy + vr, TAU * 0.5),
+                    ];
+                    for (ci, (cx, cy, start)) in corners.into_iter().enumerate() {
+                        for i in 0..=seg {
+                            let a = start + (TAU * 0.25) * (i as f32 / seg as f32);
+                            let v = pt(cx + vr * a.cos(), cy + vr * a.sin());
+                            if ci == 0 && i == 0 {
+                                path.move_to(v);
+                            } else {
+                                path.line_to(v);
+                            }
+                        }
+                    }
+                    path.close();
+                    if let Ok(shape) = path.build() {
+                        let col = Rgba { a: alpha, ..rgb(c) };
+                        w.paint_path(shape, col);
+                    }
+                };
+                let dot = |vx: f32, vy: f32, r: f32, w: &mut Window| {
+                    let mut path = PathBuilder::fill();
+                    for i in 0..24 {
+                        let a = TAU * i as f32 / 24.;
+                        let v = pt(vx + r * a.cos(), vy + r * a.sin());
                         if i == 0 {
                             path.move_to(v)
                         } else {
@@ -377,10 +403,16 @@ pub(super) fn mark(x: f32, y: f32, c: u32) -> Div {
                         w.paint_path(shape, rgb(c))
                     }
                 };
-                for r in [8.2, 5.4] {
-                    let mut path = PathBuilder::stroke(px(1.6 * k));
-                    for i in 0..=80 {
-                        let v = pos(r, TAU * (1. / 3. + i as f32 / 96.));
+                // Three rounded window panes
+                fill_rounded(6., 6., 16., 16., 4.5, 1.0, w);
+                fill_rounded(6., 26., 16., 16., 4.5, 0.72, w);
+                fill_rounded(26., 26., 16., 16., 4.5, 1.0, w);
+                // Two top-right signal wave arcs with round caps
+                for r in [6.5, 13.0] {
+                    let mut path = PathBuilder::stroke(px(3.6 * k));
+                    for i in 0..=28 {
+                        let a = -TAU * 0.25 + (TAU * 0.25) * (i as f32 / 28.);
+                        let v = pt(27.5 + r * a.cos(), 20.5 + r * a.sin());
                         if i == 0 {
                             path.move_to(v)
                         } else {
@@ -390,11 +422,10 @@ pub(super) fn mark(x: f32, y: f32, c: u32) -> Div {
                     if let Ok(shape) = path.build() {
                         w.paint_path(shape, rgb(c))
                     }
-                    for a in [TAU / 3., TAU / 6.] {
-                        dot(pos(r, a), 0.8, w)
-                    }
+                    dot(27.5, 20.5 - r, 1.8, w);
+                    dot(27.5 + r, 20.5, 1.8, w);
                 }
-                dot(mid, 2.4, w)
+                dot(28.5, 19.5, 2.8, w);
             },
         )
         .size_full(),

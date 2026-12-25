@@ -1,0 +1,96 @@
+{
+  "schemaVersion": 2,
+  "id": "fresh-meadow",
+  "order": 16,
+  "kind": "theme",
+  "name": {
+    "en": "Fresh Meadow",
+    "id": "Fresh Meadow",
+    "zh": "青草微风 · Meadow"
+  },
+  "description": {
+    "en": "Airy sage-white surfaces with botanical emerald accents for clear, calm sharing",
+    "id": "Dasar putih-sage segar dengan aksen hijau botani yang ringan dan jelas",
+    "zh": "清爽鼠尾草白底色与植物翠绿强调色"
+  },
+  "author": "Windows AirDrop",
+  "version": "1.0.0",
+  "base": "fluent",
+  "mode": "light",
+  "backdrop": "solid",
+  "brandMark": "signal",
+  "shadowScale": 0.9,
+  "dialogAccentBar": false,
+  "chrome": {
+    "titleBar": "windows",
+    "backdrop": "solid",
+    "corners": "round"
+  },
+  "geometry": {
+    "cardRadius": 16,
+    "dialogRadius": 18,
+    "popupRadius": 14,
+    "buttonRadius": 12,
+    "inputRadius": 10,
+    "segmentRadius": 10,
+    "menuItemRadius": 8,
+    "buttonBorderThickness": 1
+  },
+  "accent": {
+    "light": "#1B7A54",
+    "dark": "#1B7A54",
+    "lightOn": "#FFFFFF",
+    "darkOn": "#FFFFFF"
+  },
+  "swatch": {
+    "type": "linear",
+    "angle": 135,
+    "stops": [
+      { "color": "#F3F7F4", "offset": 0.0 },
+      { "color": "#1B7A54", "offset": 1.0 }
+    ]
+  },
+  "colors": {
+    "Accent": "#1B7A54",
+    "AccentSubtle": "#E2F3EC",
+    "OnAccent": "#FFFFFF",
+    "AccentText": "#166545",
+    "Window": "#F3F7F4",
+    "Mica": "#F3F7F4",
+    "MicaSolid": "#F3F7F4",
+    "MicaAlt": "#E7EFEA",
+    "Card": "#FFFFFF",
+    "CardHover": "#EDF3EF",
+    "CardStroke": "#D3DFD8",
+    "DialogSurface": "#FFFFFF",
+    "RadarBg": "#FFFFFF",
+    "Border": "#D3DFD8",
+    "BorderStrong": "#B5C9BE",
+    "Divider": "#D3DFD8",
+    "DropWell": "#E7EFEA",
+    "Text": "#19241E",
+    "Text2": "#4A5B51",
+    "Text3": "#607368",
+    "TextSecondary": "#4A5B51",
+    "Success": "#1B7A54",
+    "SuccessBg": "#E2F3EC",
+    "Warn": "#A96312",
+    "WarnBg": "#FBF0DC",
+    "Caution": "#A96312",
+    "Error": "#C0392B",
+    "ErrorBg": "#FCECEB",
+    "Critical": "#C0392B",
+    "Declined": "#6A7A71",
+    "Failed": "#C0392B",
+    "FailedText": "#992A1F",
+    "Sending": "#1B7A54",
+    "Asking": "#A96312",
+    "AskingBg": "#FBF0DC",
+    "AskDisc": "#F5E2C3",
+    "SendDisc": "#D7EFE5",
+    "Frame": "#B5C9BE",
+    "BubbleFrame": "#1B7A54"
+  },
+  "relayPalette": ["#1B7A54", "#2B66D9", "#A96312", "#4A7C6A"]
+}
+

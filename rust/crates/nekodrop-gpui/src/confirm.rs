@@ -77,7 +77,7 @@ pub fn open(
                 placement::place(win, rect);
             }
             placement::install_caption(win, false, false);
-            win.set_window_title("NekoDrop");
+            win.set_window_title("Windows AirDrop");
             cx.new(move |cx| {
                 let focus = cx.focus_handle();
                 focus.focus(win);
@@ -177,7 +177,7 @@ impl Render for Confirm {
                 title_x,
                 HEADER / 2.,
                 title_w,
-                "NekoDrop",
+                "Windows AirDrop",
                 13.,
                 INK,
             )))

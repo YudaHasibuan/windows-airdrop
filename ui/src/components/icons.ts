@@ -109,35 +109,22 @@ export function deviceKindIcon(kind: string, size = 16): string {
 const r4 = (n: number) => Math.round(n * 10000) / 10000;
 
 /**
- * The AirDrop mark (Radar.cs AirDropMark): on a 20 x 20 grid, two arcs of
- * radius 8.2 and 5.4 from 120 degrees round the top to 60 degrees (a 60 degree
- * gap at the bottom), stroke 1.6 with round caps, and a dot of radius 2.4.
+ * Signal Pane brand mark for Windows AirDrop (three rounded panes + two waves).
  */
 export function airDropMarkSvg(colorCss = 'currentColor', size = 20): string {
-  const c = 10;
-  const arcs = [8.2, 5.4]
-    .map((r) => {
-      const fx = r4(c + r * Math.cos((Math.PI * 2) / 3));
-      const fy = r4(c + r * Math.sin((Math.PI * 2) / 3));
-      const tx = r4(c + r * Math.cos(Math.PI / 3));
-      const ty = r4(c + r * Math.sin(Math.PI / 3));
-      // Large arc, clockwise on a y-down canvas: round the top.
-      return `<path d="M${fx} ${fy}A${r} ${r} 0 1 1 ${tx} ${ty}"/>`;
-    })
-    .join('');
   const inner =
-    `<g fill="none" stroke="${colorCss}" stroke-width="1.6" stroke-linecap="round">${arcs}</g>` +
-    `<circle cx="10" cy="10" r="2.4" fill="${colorCss}"/>`;
-  return wrap(inner, size, '0 0 20 20', 'nd-airdrop-mark');
+    `<rect x="6" y="6" width="16" height="16" rx="4.5" fill="${colorCss}"/>` +
+    `<rect x="6" y="26" width="16" height="16" rx="4.5" fill="${colorCss}" fill-opacity="0.72"/>` +
+    `<rect x="26" y="26" width="16" height="16" rx="4.5" fill="${colorCss}"/>` +
+    `<path d="M27.5 14a7 7 0 0 1 6.5 6.5" fill="none" stroke="${colorCss}" stroke-width="3.6" stroke-linecap="round"/>` +
+    `<path d="M27.5 7.5A13.5 13.5 0 0 1 40.5 20.5" fill="none" stroke="${colorCss}" stroke-width="3.6" stroke-linecap="round"/>` +
+    `<circle cx="28.5" cy="19.5" r="2.8" fill="${colorCss}"/>`;
+  return wrap(inner, size, '0 0 48 48', 'nd-airdrop-mark');
 }
 
-/** The black cat (app/assets/cat-mark.svg) on its 32 x 32 grid. */
+/** Signal Pane monochrome mark (replaces legacy cat-mark.svg). */
 export function catMarkSvg(size = 32): string {
-  const inner =
-    '<path fill="#111111" d="M 16.0,6.32 C 17.97,6.32 19.35,6.75 20.5,7.12 L 26.3,2.46 C 26.96,1.92 28.0,2.03 28.1,3.23 L 28.87,12.6 C 29.81,13.78 30.5,16.1 30.5,19.0 C 30.5,26.29 23.59,29.89 16.0,29.89 C 8.41,29.89 1.5,26.29 1.5,19.0 C 1.5,16.1 2.19,13.78 3.13,12.6 L 3.9,3.23 C 4.0,2.03 5.04,1.92 5.7,2.46 L 11.5,7.12 C 12.65,6.75 14.03,6.32 16.0,6.32 Z"/>' +
-    '<circle cx="10.82" cy="18.56" r="1.75" fill="#FFFFFF"/>' +
-    '<circle cx="21.18" cy="18.56" r="1.75" fill="#FFFFFF"/>';
-  return wrap(inner, size, '0 0 32 32', 'nd-cat-mark');
+  return airDropMarkSvg('#111111', size).replace('nd-airdrop-mark', 'nd-cat-mark');
 }
 
 /** The arc path of a ProgressRing share (0..1) from 12 o'clock clockwise. */

@@ -209,7 +209,12 @@ mod tests {
         for t in skin::builtins() {
             let expected = match skin::id(&t) {
                 "macos" => Mode::Acrylic,
-                "ink" | "comic" => Mode::Solid,
+                "ink"
+                | "comic"
+                | "warm-daylight"
+                | "terracotta"
+                | "fresh-meadow"
+                | "warm-evening" => Mode::Solid,
                 _ => Mode::Mica,
             };
             assert_eq!(Style::resolve(&t, false, true).mode, expected);
