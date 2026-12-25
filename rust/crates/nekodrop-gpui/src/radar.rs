@@ -354,82 +354,62 @@ fn crowded_labels_clear_neighbouring_avatars() {
 
 // Signal Pane brand mark: three rounded panes paired with two top-right waves.
 pub(super) fn mark(x: f32, y: f32, c: u32) -> Div {
-    at(x - 10., y - 10., 20., 20.).child(
-        canvas(
-            |_, _, _| (),
-            move |b, _, w, _| {
-                let origin = b.origin;
-                let k = f32::from(b.size.width) / 48.;
-                let pt = |vx: f32, vy: f32| origin + point(px(vx * k), px(vy * k));
-                let fill_rounded = |vx: f32, vy: f32, vw: f32, vh: f32, vr: f32, alpha: f32, w: &mut Window| {
-                    let mut path = PathBuilder::fill();
-                    let seg = 6usize;
-                    let corners = [
-                        (vx + vw - vr, vy + vr, -TAU * 0.25),
-                        (vx + vw - vr, vy + vh - vr, 0.),
-                        (vx + vr, vy + vh - vr, TAU * 0.25),
-                        (vx + vr, vy + vr, TAU * 0.5),
-                    ];
-                    for (ci, (cx, cy, start)) in corners.into_iter().enumerate() {
-                        for i in 0..=seg {
-                            let a = start + (TAU * 0.25) * (i as f32 / seg as f32);
-                            let v = pt(cx + vr * a.cos(), cy + vr * a.sin());
-                            if ci == 0 && i == 0 {
-                                path.move_to(v);
+    let k = 20. / 48.;
+    let pane = |px0: f32, py0: f32| {
+        at(px0 * k, py0 * k, 16. * k, 16. * k)
+            .rounded(px(4.5 * k))
+            .bg(rgb(c))
+    };
+    at(x - 10., y - 10., 20., 20.)
+        .child(pane(6., 6.))
+        .child(pane(6., 26.).opacity(0.72))
+        .child(pane(26., 26.))
+        .child(
+            canvas(
+                |_, _, _| (),
+                move |bounds, _, w, _| {
+                    let mid = bounds.center();
+                    let pos = |vx: f32, vy: f32| {
+                        mid + point(px((vx - 24.) * k), px((vy - 24.) * k))
+                    };
+                    let dot = |vx: f32, vy: f32, r: f32, w: &mut Window| {
+                        let mut path = PathBuilder::fill();
+                        for i in 0..24 {
+                            let a = TAU * i as f32 / 24.;
+                            let v = pos(vx + r * a.cos(), vy + r * a.sin());
+                            if i == 0 {
+                                path.move_to(v)
                             } else {
-                                path.line_to(v);
+                                path.line_to(v)
                             }
                         }
-                    }
-                    path.close();
-                    if let Ok(shape) = path.build() {
-                        let col = Rgba { a: alpha, ..rgb(c) };
-                        w.paint_path(shape, col);
-                    }
-                };
-                let dot = |vx: f32, vy: f32, r: f32, w: &mut Window| {
-                    let mut path = PathBuilder::fill();
-                    for i in 0..24 {
-                        let a = TAU * i as f32 / 24.;
-                        let v = pt(vx + r * a.cos(), vy + r * a.sin());
-                        if i == 0 {
-                            path.move_to(v)
-                        } else {
-                            path.line_to(v)
+                        path.close();
+                        if let Ok(shape) = path.build() {
+                            w.paint_path(shape, rgb(c))
                         }
-                    }
-                    path.close();
-                    if let Ok(shape) = path.build() {
-                        w.paint_path(shape, rgb(c))
-                    }
-                };
-                // Three rounded window panes
-                fill_rounded(6., 6., 16., 16., 4.5, 1.0, w);
-                fill_rounded(6., 26., 16., 16., 4.5, 0.72, w);
-                fill_rounded(26., 26., 16., 16., 4.5, 1.0, w);
-                // Two top-right signal wave arcs with round caps
-                for r in [6.5, 13.0] {
-                    let mut path = PathBuilder::stroke(px(3.6 * k));
-                    for i in 0..=28 {
-                        let a = -TAU * 0.25 + (TAU * 0.25) * (i as f32 / 28.);
-                        let v = pt(27.5 + r * a.cos(), 20.5 + r * a.sin());
-                        if i == 0 {
-                            path.move_to(v)
-                        } else {
-                            path.line_to(v)
+                    };
+                    for r in [6.5_f32, 13.0_f32] {
+                        let mut path = PathBuilder::stroke(px(3.6 * k));
+                        for i in 0..=28 {
+                            let a = -TAU * 0.25 + TAU * 0.25 * (i as f32 / 28.);
+                            let v = pos(27.5 + r * a.cos(), 20.5 + r * a.sin());
+                            if i == 0 {
+                                path.move_to(v)
+                            } else {
+                                path.line_to(v)
+                            }
                         }
+                        if let Ok(shape) = path.build() {
+                            w.paint_path(shape, rgb(c))
+                        }
+                        dot(27.5, 20.5 - r, 1.8, w);
+                        dot(27.5 + r, 20.5, 1.8, w);
                     }
-                    if let Ok(shape) = path.build() {
-                        w.paint_path(shape, rgb(c))
-                    }
-                    dot(27.5, 20.5 - r, 1.8, w);
-                    dot(27.5 + r, 20.5, 1.8, w);
-                }
-                dot(28.5, 19.5, 2.8, w);
-            },
+                    dot(28.5, 19.5, 2.8, w);
+                },
+            )
+            .size_full(),
         )
-        .size_full(),
-    )
 }
 pub(super) fn arc(x: f32, y: f32, r: f32, p: f32) -> Div {
     ring(x, y, r, p, 0.)

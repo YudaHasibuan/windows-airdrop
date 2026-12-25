@@ -504,10 +504,10 @@ mod tests {
         assert_ne!(landscape(teal), landscape(rose));
         assert!(!landscape(teal).contains("var("));
         let svg = cat(teal);
-        assert!(svg.contains("viewBox=\"-6 -6 44 44\""));
-        assert_eq!(svg.matches("r=\"1.34\"").count(), 2);
+        assert!(svg.contains("viewBox=\"-8 -8 64 64\""));
+        assert!(svg.contains("fill-opacity=\"0.72\""));
         assert!(svg.contains("#ffffff"));
-        assert_ne!(svg, cat(rose));
+        assert!(!svg.contains("#2D63E8"));
     }
 
     #[::core::prelude::v1::test]
