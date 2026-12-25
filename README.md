@@ -49,7 +49,17 @@
 
 ---
 
+## Signal Pane Brand Identity
+
+<p align="center">
+  <img src="docs/images/logo-showcase.png" width="100%" alt="Signal Pane logo across all 4 warm themes and Windows icon scales (16px to Tray)">
+</p>
+
 ## Built-in Themes
+
+<p align="center">
+  <img src="docs/images/themes-showcase.png" width="100%" alt="Preview of Warm Daylight, Terracotta Desk, Fresh Meadow, and Warm Evening themes for Windows AirDrop">
+</p>
 
 Switch themes directly inside **Settings → General**. All four new themes are designed for approachable, clutter-free daily use and pass **WCAG AA contrast checks** (`≥ 4.5:1` for body text and primary buttons):
 
