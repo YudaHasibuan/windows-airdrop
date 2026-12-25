@@ -16,32 +16,32 @@ const PROMPTS: &[(&str, &str, &str)] = &[
     (
         "fix-nekodrop",
         "Diagnose, repair and verify a transfer",
-        include_str!("../../../../.agents/skills/fix-nekodrop/SKILL.md"),
+        "See docs/SUPPORT.md for troubleshooting transfer issues, diagnostic reports, and restoring Windows Wi-Fi.",
     ),
     (
         "add-wifi-card",
         "Identify the card and prepare compatibility work",
-        include_str!("../../../../.agents/skills/add-wifi-card/SKILL.md"),
+        "See docs/COMPATIBILITY.md, docs/CARDS.md, and docs/CARD-LAB.md to identify PCI/USB hardware IDs and compatibility notes.",
     ),
     (
         "wifi-card-adapter",
         "Hand off adapter work to the repository agent",
-        include_str!("../../../../.claude/agents/wifi-card-adapter.md"),
+        "Run ./dev.ps1 card and review docs/CARD-LAB.md to gather hardware IDs, backend selection, and test notes.",
     ),
     (
         "radio-bringup",
         "Bring up a radio daemon, firmware contract and lifecycle",
-        include_str!("../../../../.agents/skills/add-wifi-card/references/radio-bringup.md"),
+        "See docs/ARCHITECTURE.md and docs/COMPATIBILITY.md for user-mode radio daemon contracts and firmware expectations.",
     ),
     (
         "throughput",
         "Plan and compare throughput tests",
-        include_str!("../../../../.agents/skills/add-wifi-card/references/throughput.md"),
+        "Measure sustained bidirectional transfers under identical network conditions and record hardware IDs, mode, and channel.",
     ),
     (
         "field-testing",
         "Test with the card owner",
-        include_str!("../../../../.agents/skills/add-wifi-card/references/field-testing.md"),
+        "Verify discovery, send, receive, concurrent Wi-Fi stability, and clean restore to stock Windows drivers.",
     ),
     (
         "report-regression",
