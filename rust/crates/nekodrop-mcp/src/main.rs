@@ -26,12 +26,12 @@ const PROMPTS: &[(&str, &str, &str)] = &[
     (
         "wifi-card-adapter",
         "Hand off adapter work to the repository agent",
-        "Run ./dev.ps1 card and review docs/CARD-LAB.md to gather hardware IDs, backend selection, and test notes.",
+        "Run ./dev.ps1 card and review docs/CARD-LAB.md to gather hardware IDs, backend selection, and add-wifi-card test notes.",
     ),
     (
         "radio-bringup",
         "Bring up a radio daemon, firmware contract and lifecycle",
-        "See docs/ARCHITECTURE.md and docs/COMPATIBILITY.md for user-mode radio daemon contracts and firmware expectations.",
+        "# Radio bring-up\n\nSee docs/ARCHITECTURE.md and docs/COMPATIBILITY.md for user-mode radio daemon contracts and firmware expectations.",
     ),
     (
         "throughput",
