@@ -277,7 +277,7 @@ mod tests {
         let doc: Value =
             serde_json::from_slice(&fs::read(&d.core.paths().settings).unwrap()).unwrap();
         assert_eq!(doc["unknown"], 27);
-        assert_eq!(d.themes().len(), 9);
+        assert_eq!(d.themes().len(), 13);
     }
 
     #[test]
